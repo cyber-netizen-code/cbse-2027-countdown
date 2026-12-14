@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CBSE 2027 Smart Board Anime Live Wallpaper</title>
+  <title>CBSE 2027 Smart Board Cartoon Live Wallpaper</title>
   <style>
     :root {
-      --glass-bg: rgba(28, 19, 14, 0.62);
+      --glass-bg: rgba(26, 17, 11, 0.58);
       --text-primary: #fdfaf6;
       --text-secondary: #f0ebd8;
-      --accent: #e3d5ca;
-      --border: rgba(227, 213, 202, 0.45);
-      --glow-color: rgba(212, 163, 115, 0.4);
+      --accent: #e3b887;
+      --border: rgba(227, 184, 135, 0.55);
+      --glow-color: rgba(212, 145, 78, 0.42);
       --clock-red: #e05656;
     }
 
@@ -26,7 +26,7 @@
       color: var(--text-primary);
       width: 100vw;
       height: 100vh;
-      background-color: #140e09;
+      background-color: #120b07;
       overflow: hidden;
       display: flex;
       justify-content: center;
@@ -34,20 +34,20 @@
       padding: 1.5rem;
     }
 
-    /* Dual Preloaded Wallpaper Layers for Seamless 10-Minute Cross-Fades */
-    .bg-layer {
+    /* Full-Screen Live Animated Cartoon Canvas */
+    #anim-bg {
       position: fixed;
       inset: 0;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      transition: opacity 2.5s ease-in-out;
+      width: 100%;
+      height: 100%;
       z-index: 0;
-      will-change: opacity;
+      display: block;
+      transition: opacity 1.4s ease-in-out;
     }
 
-    #bg1 { opacity: 1; z-index: 0; }
-    #bg2 { opacity: 0; z-index: 0; }
+    #anim-bg.fading {
+      opacity: 0.25;
+    }
 
     /* Screen Frame with Smoothly Shifting Natural Borders & Glows */
     .screen-frame {
@@ -55,8 +55,8 @@
       inset: 12px;
       border: 2px solid var(--border);
       border-radius: 18px;
-      background: radial-gradient(circle at center, transparent 56%, rgba(15, 10, 7, 0.72) 100%);
-      box-shadow: inset 0 0 65px var(--glow-color), 0 0 30px var(--glow-color);
+      background: radial-gradient(circle at center, transparent 58%, rgba(15, 10, 7, 0.55) 100%);
+      box-shadow: inset 0 0 60px var(--glow-color), 0 0 28px var(--glow-color);
       pointer-events: none;
       z-index: 2;
       transition: border-color 2s ease, box-shadow 2s ease;
@@ -72,7 +72,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 1.5rem 2rem;
+      padding: 1.25rem 2rem;
       background: transparent;
       transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
@@ -90,46 +90,53 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
-      padding: 1rem 1.5rem;
+      padding: 0.9rem 1.4rem;
       border-radius: 16px;
-      box-shadow: 0 10px 28px rgba(12, 7, 4, 0.7);
+      box-shadow: 0 10px 28px rgba(12, 7, 4, 0.65);
       text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
       transition: background 2s ease, border-color 2s ease;
     }
 
     .badge {
       display: inline-block;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.14);
       color: var(--accent);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      padding: 0.25rem 0.7rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
       transition: color 2s ease;
     }
 
     .title-group h1 {
-      font-size: 2rem;
+      font-size: 1.85rem;
       font-weight: 800;
       letter-spacing: -0.01em;
     }
 
     .live-date {
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       color: var(--accent);
-      margin-top: 0.3rem;
+      margin-top: 0.25rem;
       font-weight: 600;
       transition: color 2s ease;
+    }
+
+    .scene-tag {
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+      opacity: 0.85;
+      margin-top: 0.2rem;
     }
 
     /* Analog Clock with Exam-Days Depleting Red Boundary */
     .clock-wrapper {
       position: relative;
-      width: 154px;
-      height: 154px;
+      width: 146px;
+      height: 146px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -137,7 +144,7 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-radius: 50%;
-      box-shadow: 0 12px 32px rgba(12, 7, 4, 0.8);
+      box-shadow: 0 12px 32px rgba(12, 7, 4, 0.75);
       transition: background 2s ease;
     }
 
@@ -158,7 +165,7 @@
       stroke: var(--clock-red);
       stroke-width: 6;
       stroke-linecap: round;
-      stroke-dasharray: 439.82;
+      stroke-dasharray: 414.69;
       stroke-dashoffset: 0;
       filter: drop-shadow(0 0 7px rgba(224, 86, 86, 0.9));
       transition: stroke-dashoffset 0.5s ease-out;
@@ -166,7 +173,7 @@
 
     .analog-face {
       position: absolute;
-      inset: 13px;
+      inset: 12px;
       border-radius: 50%;
       border: 1px solid var(--border);
       transition: border-color 2s ease;
@@ -182,14 +189,14 @@
 
     .hour-hand {
       width: 4px;
-      height: 32px;
+      height: 30px;
       background: #fdfaf6;
       margin-left: -2px;
     }
 
     .minute-hand {
       width: 3px;
-      height: 46px;
+      height: 44px;
       background: var(--accent);
       margin-left: -1.5px;
       transition: background 2s ease;
@@ -197,7 +204,7 @@
 
     .second-hand {
       width: 2px;
-      height: 52px;
+      height: 50px;
       background: var(--clock-red);
       margin-left: -1px;
     }
@@ -222,17 +229,24 @@
       left: 50%;
       top: 4px;
       margin-left: -1px;
-      transform-origin: 50% 60px;
+      transform-origin: 50% 57px;
     }
 
-    /* Middle Section: Transparent Countdown Boxes */
+    /* Middle Section: Countdown Grid (Left/Center) + Subject Codes (Right Side) */
+    .middle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      width: 100%;
+    }
+
     .timer-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 1.25rem;
-      max-width: 780px;
-      width: 100%;
-      margin: 0 auto;
+      gap: 1.1rem;
+      flex: 1;
+      max-width: 720px;
     }
 
     .time-box {
@@ -241,14 +255,14 @@
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.25rem 0.75rem;
+      padding: 1.2rem 0.65rem;
       text-align: center;
-      box-shadow: 0 12px 28px rgba(12, 7, 4, 0.7);
+      box-shadow: 0 12px 28px rgba(12, 7, 4, 0.65);
       transition: background 2s ease, border-color 2s ease;
     }
 
     .time-value {
-      font-size: 3rem;
+      font-size: 2.85rem;
       font-weight: 800;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
@@ -258,7 +272,7 @@
     }
 
     .time-label {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       color: var(--text-primary);
       text-transform: uppercase;
       letter-spacing: 0.1em;
@@ -266,14 +280,68 @@
       font-weight: 600;
     }
 
+    /* Right-Side Subject Codes Card */
+    .codes-box {
+      background: var(--glass-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1rem 1.25rem;
+      width: 290px;
+      box-shadow: 0 12px 28px rgba(12, 7, 4, 0.65);
+      transition: background 2s ease, border-color 2s ease;
+    }
+
+    .codes-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.55rem;
+      font-weight: 700;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding-bottom: 0.35rem;
+      transition: color 2s ease;
+    }
+
+    .codes-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .codes-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      text-shadow: 0 1px 5px rgba(0, 0, 0, 0.85);
+    }
+
+    .codes-list li span:first-child {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .code-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 0.12rem 0.48rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      transition: color 2s ease;
+    }
+
     /* Bottom Section: Timetable + Quote */
     .bottom-section {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      max-width: 1020px;
+      gap: 0.75rem;
       width: 100%;
-      margin: 0 auto;
     }
 
     .schedule-box {
@@ -282,17 +350,17 @@
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 1rem 1.5rem;
-      box-shadow: 0 12px 28px rgba(12, 7, 4, 0.7);
+      padding: 0.9rem 1.4rem;
+      box-shadow: 0 12px 28px rgba(12, 7, 4, 0.65);
       transition: background 2s ease, border-color 2s ease;
     }
 
     .schedule-title {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--accent);
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.55rem;
       font-weight: 700;
       transition: color 2s ease;
     }
@@ -301,15 +369,15 @@
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 0.55rem 2rem;
+      gap: 0.45rem 2rem;
     }
 
     .schedule-list li {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.9rem;
-      padding-bottom: 0.35rem;
+      font-size: 0.88rem;
+      padding-bottom: 0.3rem;
       border-bottom: 1px dashed rgba(253, 250, 246, 0.2);
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
     }
@@ -334,12 +402,12 @@
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 10px;
-      padding: 0.7rem 1.25rem;
+      padding: 0.65rem 1.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      box-shadow: 0 10px 25px rgba(12, 7, 4, 0.65);
+      box-shadow: 0 10px 25px rgba(12, 7, 4, 0.6);
       text-shadow: 0 1px 6px rgba(0, 0, 0, 0.85);
       transition: background 2s ease, border-color 2s ease;
     }
@@ -347,13 +415,13 @@
     .quote-text {
       color: var(--text-primary);
       font-style: italic;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
     .quote-author {
       color: var(--accent);
       font-weight: 700;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       white-space: nowrap;
       transition: color 2s ease;
     }
@@ -366,8 +434,9 @@
       background: transparent !important;
     }
 
-    body.compact-mode .bg-layer,
-    body.compact-mode .screen-frame {
+    body.compact-mode #anim-bg,
+    body.compact-mode .screen-frame,
+    body.compact-mode .codes-box {
       display: none;
     }
 
@@ -398,6 +467,7 @@
 
     body.compact-mode .badge,
     body.compact-mode .live-date,
+    body.compact-mode .scene-tag,
     body.compact-mode .bottom-section {
       display: none;
     }
@@ -452,7 +522,13 @@
       margin-top: 0.15rem;
     }
 
-    @media (max-width: 768px) {
+    @media (max-width: 960px) {
+      .middle-row {
+        flex-direction: column;
+      }
+      .codes-box {
+        width: 100%;
+      }
       .schedule-list {
         grid-template-columns: 1fr;
       }
@@ -460,10 +536,7 @@
   </style>
 </head>
 <body>
-  <!-- Dual Background Layers for Seamless 10-Minute Cross-Fades -->
-  <div class="bg-layer" id="bg1"></div>
-  <div class="bg-layer" id="bg2"></div>
-
+  <canvas id="anim-bg"></canvas>
   <div class="screen-frame"></div>
 
   <div class="board-container" id="board">
@@ -472,12 +545,13 @@
         <span class="badge">CBSE Class 10 • 2027</span>
         <h1>Board Exam Countdown</h1>
         <div class="live-date" id="live-date">Loading date...</div>
+        <div class="scene-tag" id="scene-tag">Animated Cartoon: Moon-Cat & Star Spirits</div>
       </div>
 
       <div class="clock-wrapper">
-        <svg class="clock-svg" viewBox="0 0 154 154">
-          <circle class="clock-track" cx="77" cy="77" r="70"></circle>
-          <circle class="clock-progress" id="clock-ring" cx="77" cy="77" r="70"></circle>
+        <svg class="clock-svg" viewBox="0 0 146 146">
+          <circle class="clock-track" cx="73" cy="73" r="66"></circle>
+          <circle class="clock-progress" id="clock-ring" cx="73" cy="73" r="66"></circle>
         </svg>
         <div class="analog-face" id="analog-face">
           <div class="hand hour-hand" id="hour-hand"></div>
@@ -488,22 +562,37 @@
       </div>
     </div>
 
-    <div class="timer-grid" id="countdown">
-      <div class="time-box">
-        <div class="time-value" id="days">00</div>
-        <div class="time-label">Days</div>
+    <!-- Middle Row: Countdown on Left/Center + Subject Codes on Empty Right Side -->
+    <div class="middle-row">
+      <div class="timer-grid" id="countdown">
+        <div class="time-box">
+          <div class="time-value" id="days">00</div>
+          <div class="time-label">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="hours">00</div>
+          <div class="time-label">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="minutes">00</div>
+          <div class="time-label">Minutes</div>
+        </div>
+        <div class="time-box">
+          <div class="time-value" id="seconds">00</div>
+          <div class="time-label">Seconds</div>
+        </div>
       </div>
-      <div class="time-box">
-        <div class="time-value" id="hours">00</div>
-        <div class="time-label">Hours</div>
-      </div>
-      <div class="time-box">
-        <div class="time-value" id="minutes">00</div>
-        <div class="time-label">Minutes</div>
-      </div>
-      <div class="time-box">
-        <div class="time-value" id="seconds">00</div>
-        <div class="time-label">Seconds</div>
+
+      <div class="codes-box">
+        <div class="codes-title">CBSE Subject Codes</div>
+        <ul class="codes-list">
+          <li><span>Mathematics (Std / Basic)</span> <span class="code-pill">041 / 241</span></li>
+          <li><span>Science</span> <span class="code-pill">086</span></li>
+          <li><span>Artificial Intelligence</span> <span class="code-pill">417</span></li>
+          <li><span>English Lang & Lit</span> <span class="code-pill">184</span></li>
+          <li><span>Tamil</span> <span class="code-pill">006</span></li>
+          <li><span>Social Science</span> <span class="code-pill">087</span></li>
+        </ul>
       </div>
     </div>
 
@@ -528,30 +617,14 @@
   </div>
 
   <script>
-    // Anime & Atmospheric Art Wallpapers (Non-repeating shuffle queue)
-    const animeWallpapers = [
-      "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1580477667995-2b94f01c9516?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1920&q=85",
-      "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1920&q=85"
-    ];
-
-    // Natural & Noticeable Color Palettes (Cycles every 2 seconds)
+    // Natural & Noticeable Color Palettes (Shifts every 2 seconds)
     const naturalPalettes = [
-      { accent: "#fdfaf6", border: "rgba(253, 250, 246, 0.55)", glow: "rgba(255, 255, 255, 0.35)", glass: "rgba(26, 18, 12, 0.62)" },
-      { accent: "#e3b887", border: "rgba(227, 184, 135, 0.6)", glow: "rgba(212, 145, 78, 0.42)", glass: "rgba(32, 20, 12, 0.62)" },
-      { accent: "#b7cf9c", border: "rgba(183, 207, 156, 0.6)", glow: "rgba(134, 168, 102, 0.42)", glass: "rgba(16, 24, 15, 0.62)" },
-      { accent: "#9bc4d9", border: "rgba(155, 196, 217, 0.6)", glow: "rgba(96, 153, 184, 0.42)", glass: "rgba(14, 22, 28, 0.62)" },
-      { accent: "#f2d2a9", border: "rgba(242, 210, 169, 0.6)", glow: "rgba(224, 174, 112, 0.42)", glass: "rgba(28, 18, 11, 0.62)" },
-      { accent: "#d8b4a0", border: "rgba(216, 180, 160, 0.6)", glow: "rgba(184, 126, 98, 0.42)", glass: "rgba(25, 15, 12, 0.62)" }
+      { accent: "#fdfaf6", border: "rgba(253, 250, 246, 0.58)", glow: "rgba(255, 255, 255, 0.38)", glass: "rgba(25, 17, 12, 0.58)" },
+      { accent: "#e3b887", border: "rgba(227, 184, 135, 0.62)", glow: "rgba(212, 145, 78, 0.45)", glass: "rgba(32, 20, 12, 0.58)" },
+      { accent: "#b7cf9c", border: "rgba(183, 207, 156, 0.62)", glow: "rgba(134, 168, 102, 0.45)", glass: "rgba(16, 24, 15, 0.58)" },
+      { accent: "#9bc4d9", border: "rgba(155, 196, 217, 0.62)", glow: "rgba(96, 153, 184, 0.45)", glass: "rgba(14, 22, 28, 0.58)" },
+      { accent: "#f2d2a9", border: "rgba(242, 210, 169, 0.62)", glow: "rgba(224, 174, 112, 0.45)", glass: "rgba(28, 18, 11, 0.58)" },
+      { accent: "#d8b4a0", border: "rgba(216, 180, 160, 0.62)", glow: "rgba(184, 126, 98, 0.45)", glass: "rgba(25, 15, 12, 0.58)" }
     ];
 
     const quotes = [
@@ -567,96 +640,508 @@
       { text: "Work hard in silence, let your results make the noise.", author: "Frank Ocean" }
     ];
 
-    const analogFace = document.getElementById("analog-face");
-    for (let i = 0; i < 12; i++) {
-      const marker = document.createElement("div");
-      marker.className = "marker";
-      marker.style.transform = `rotate(${i * 30}deg)`;
-      analogFace.appendChild(marker);
-    }
+    // 4 Animated Cartoon Character Scenes (Non-repeating shuffle queue, rotates every 10 minutes)
+    const sceneIds = [0, 1, 2, 3];
+    const sceneNames = [
+      "Animated Cartoon: Moon-Cat & Star Spirits",
+      "Animated Cartoon: Forest Spirit & Leaf Friends",
+      "Animated Cartoon: Cozy Study-Bot & Lanterns",
+      "Animated Cartoon: Sky Cloud-Whale & Puff Birds"
+    ];
 
-    // 1. Non-Repeating Shuffled Wallpaper Queue (Prevents repeats & blank flashes)
-    let shuffleQueue = [];
-    let lastShownUrl = "";
-    let activeBg = 1;
+    let sceneQueue = [];
+    let currentScene = 0;
+    let lastShownScene = -1;
     let lastTenMinSlot = -1;
 
-    function refillShuffleQueue() {
-      const copy = [...animeWallpapers];
+    function refillSceneQueue() {
+      const copy = [...sceneIds];
       for (let i = copy.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
-      // Avoid immediate repeat at queue boundary
-      if (copy.length > 1 && copy[0] === lastShownUrl) {
+      if (copy.length > 1 && copy[0] === lastShownScene) {
         [copy[0], copy[1]] = [copy[1], copy[0]];
       }
-      shuffleQueue = copy;
+      sceneQueue = copy;
     }
 
-    function getNextUniqueWallpaper() {
-      if (shuffleQueue.length === 0) {
-        refillShuffleQueue();
+    function pickNextScene() {
+      if (sceneQueue.length === 0) refillSceneQueue();
+      const next = sceneQueue.shift();
+      lastShownScene = next;
+      return next;
+    }
+
+    const canvas = document.getElementById("anim-bg");
+    const ctx = canvas.getContext("2d");
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    const stars = Array.from({ length: 85 }, () => ({
+      x: Math.random(),
+      y: Math.random() * 0.72,
+      r: Math.random() * 1.8 + 0.5,
+      twinkle: Math.random() * Math.PI * 2,
+      speed: Math.random() * 0.03 + 0.01
+    }));
+
+    const shootingStars = [];
+    function spawnShootingStar() {
+      shootingStars.push({
+        x: Math.random() * canvas.width * 0.8 + canvas.width * 0.1,
+        y: Math.random() * canvas.height * 0.28,
+        vx: -(Math.random() * 7 + 6),
+        vy: Math.random() * 3.5 + 2.5,
+        alpha: 1
+      });
+    }
+
+    const floatingItems = Array.from({ length: 42 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      size: Math.random() * 6 + 3,
+      vx: (Math.random() - 0.35) * 1.1,
+      vy: Math.random() * 0.9 + 0.4,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    function drawHills(time, frontColor, backColor, offset) {
+      const w = canvas.width;
+      const h = canvas.height;
+
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 24) {
+        const y = h * 0.68 + Math.sin(x * 0.0035 + time * 0.15 + offset) * 42 + Math.cos(x * 0.008) * 18;
+        ctx.lineTo(x, y);
       }
-      const nextUrl = shuffleQueue.shift();
-      lastShownUrl = nextUrl;
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = backColor;
+      ctx.fill();
 
-      // Preload next wallpaper in background so there is never a blank frame
-      if (shuffleQueue.length > 0) {
-        const preloader = new Image();
-        preloader.src = shuffleQueue[0];
+      ctx.beginPath();
+      ctx.moveTo(0, h);
+      for (let x = 0; x <= w; x += 20) {
+        const y = h * 0.78 + Math.cos(x * 0.0045 - time * 0.2 + offset) * 32 + Math.sin(x * 0.01) * 14;
+        ctx.lineTo(x, y);
       }
-      return nextUrl;
+      ctx.lineTo(w, h);
+      ctx.closePath();
+      ctx.fillStyle = frontColor;
+      ctx.fill();
     }
 
-    function applyWallpaperSmoothly(url) {
-      const bg1 = document.getElementById("bg1");
-      const bg2 = document.getElementById("bg2");
-      const img = new Image();
+    // Cartoon Character 1: Moon-Cat swinging on Crescent Moon + Star Spirits
+    function drawMoonCatCharacter(t) {
+      const cx = canvas.width * 0.5;
+      const cy = canvas.height * 0.36 + Math.sin(t * 1.4) * 12;
+      const swing = Math.sin(t * 1.1) * 0.08;
 
-      img.onload = () => {
-        if (activeBg === 1) {
-          bg2.style.backgroundImage = `url('${url}')`;
-          bg2.style.opacity = "1";
-          bg1.style.opacity = "0";
-          activeBg = 2;
-        } else {
-          bg1.style.backgroundImage = `url('${url}')`;
-          bg1.style.opacity = "1";
-          bg2.style.opacity = "0";
-          activeBg = 1;
-        }
-      };
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(swing);
 
-      img.onerror = () => {
-        // Fallback to another unique wallpaper if one image fails to load
-        const fallbackUrl = getNextUniqueWallpaper();
-        if (fallbackUrl !== url) {
-          applyWallpaperSmoothly(fallbackUrl);
-        }
-      };
+      // Glowing Crescent Moon
+      ctx.save();
+      ctx.shadowColor = "rgba(255, 232, 163, 0.75)";
+      ctx.shadowBlur = 28;
+      ctx.beginPath();
+      ctx.arc(0, 0, 74, 0.2 * Math.PI, 1.35 * Math.PI);
+      ctx.arc(28, -16, 62, 1.32 * Math.PI, 0.24 * Math.PI, true);
+      ctx.closePath();
+      ctx.fillStyle = "#ffe8a3";
+      ctx.fill();
+      ctx.restore();
 
-      img.src = url;
+      // Cute Black/Espresso Chibi Cat sitting on Moon curve
+      const catX = -26;
+      const catY = 18;
+      // Tail wagging
+      ctx.beginPath();
+      ctx.moveTo(catX - 14, catY + 14);
+      ctx.quadraticCurveTo(catX - 38, catY + 4 + Math.sin(t * 4) * 10, catX - 32, catY - 12);
+      ctx.strokeStyle = "#241914";
+      ctx.lineWidth = 6;
+      ctx.lineCap = "round";
+      ctx.stroke();
+
+      // Body
+      ctx.beginPath();
+      ctx.ellipse(catX, catY + 8, 16, 20, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#241914";
+      ctx.fill();
+
+      // Head
+      ctx.beginPath();
+      ctx.arc(catX, catY - 14, 15, 0, Math.PI * 2);
+      ctx.fillStyle = "#241914";
+      ctx.fill();
+
+      // Cat Ears
+      ctx.beginPath();
+      ctx.moveTo(catX - 13, catY - 22);
+      ctx.lineTo(catX - 9, catY - 36);
+      ctx.lineTo(catX - 2, catY - 26);
+      ctx.moveTo(catX + 13, catY - 22);
+      ctx.lineTo(catX + 9, catY - 36);
+      ctx.lineTo(catX + 2, catY - 26);
+      ctx.fillStyle = "#241914";
+      ctx.fill();
+
+      // Blinking Golden Eyes
+      const blink = Math.sin(t * 2.5) > 0.96 ? 1 : 3.5;
+      ctx.fillStyle = "#ffd166";
+      ctx.beginPath();
+      ctx.ellipse(catX - 5, catY - 14, 2.6, blink, 0, 0, Math.PI * 2);
+      ctx.ellipse(catX + 5, catY - 14, 2.6, blink, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Floating Cute Star Spirits around Moon
+      for (let i = 0; i < 3; i++) {
+        const sx = cx + Math.cos(t * 1.2 + i * 2.1) * (135 + i * 20);
+        const sy = cy + Math.sin(t * 1.6 + i * 2.1) * 55;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 10, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 250, 240, 0.88)";
+        ctx.fill();
+        ctx.fillStyle = "#1f1510";
+        ctx.beginPath();
+        ctx.arc(sx - 3, sy - 1, 1.5, 0, Math.PI * 2);
+        ctx.arc(sx + 3, sy - 1, 1.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
     }
 
-    function checkWallpaperRotation() {
+    // Cartoon Character 2: Totoro-Style Forest Spirit + Leaf Umbrella + Dust Sprites
+    function drawForestSpiritCharacter(t) {
+      const cx = canvas.width * 0.5;
+      const cy = canvas.height * 0.69 + Math.abs(Math.sin(t * 2.2)) * -8;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Fluffy Round Body
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 56, 66, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#5c5346";
+      ctx.fill();
+
+      // Cream Belly Patch
+      ctx.beginPath();
+      ctx.ellipse(0, 12, 40, 44, 0, 0, Math.PI * 2);
+      ctx.fillStyle = "#f4ebd9";
+      ctx.fill();
+
+      // Belly Chevron Marks
+      ctx.strokeStyle = "#5c5346";
+      ctx.lineWidth = 3;
+      [-16, 0, 16].forEach((ox) => {
+        ctx.beginPath();
+        ctx.moveTo(ox - 6, -4);
+        ctx.lineTo(ox, -10);
+        ctx.lineTo(ox + 6, -4);
+        ctx.stroke();
+      });
+
+      // Ears
+      ctx.fillStyle = "#5c5346";
+      ctx.beginPath();
+      ctx.ellipse(-22, -68, 8, 22, -0.15, 0, Math.PI * 2);
+      ctx.ellipse(22, -68, 8, 22, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Cute Eyes
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(-18, -36, 7, 0, Math.PI * 2);
+      ctx.arc(18, -36, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#1a1412";
+      ctx.beginPath();
+      ctx.arc(-17, -36, 3.2, 0, Math.PI * 2);
+      ctx.arc(17, -36, 3.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Leaf Umbrella held above head
+      ctx.strokeStyle = "#8d6e63";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(42, 0);
+      ctx.lineTo(42, -88);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(24, -92, 46, 14, -0.1, Math.PI, 0);
+      ctx.fillStyle = "#7fb069";
+      ctx.fill();
+
+      // Two Bouncing Mini Dust-Sprites beside it
+      [-85, 88].forEach((dx, idx) => {
+        const bounce = Math.abs(Math.sin(t * 3.5 + idx)) * -12;
+        ctx.beginPath();
+        ctx.arc(dx, 44 + bounce, 14, 0, Math.PI * 2);
+        ctx.fillStyle = "#1f1815";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath();
+        ctx.arc(dx - 4, 42 + bounce, 3, 0, Math.PI * 2);
+        ctx.arc(dx + 4, 42 + bounce, 3, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      ctx.restore();
+    }
+
+    // Cartoon Character 3: Friendly Floating Study-Bot + Glowing Lanterns
+    function drawStudyBotCharacter(t) {
+      const cx = canvas.width * 0.5;
+      const cy = canvas.height * 0.44 + Math.sin(t * 2) * 14;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Antenna Glow
+      const pulse = 0.6 + 0.4 * Math.sin(t * 5);
+      ctx.strokeStyle = "#e3b887";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, -44);
+      ctx.lineTo(0, -64);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, -68, 7, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255, 209, 102, ${pulse})`;
+      ctx.fill();
+
+      // Rounded Bot Head
+      ctx.fillStyle = "#fdfaf6";
+      ctx.beginPath();
+      ctx.roundRect(-48, -44, 96, 68, 24);
+      ctx.fill();
+
+      // Dark Visor Screen
+      ctx.fillStyle = "#1c1512";
+      ctx.beginPath();
+      ctx.roundRect(-36, -32, 72, 42, 14);
+      ctx.fill();
+
+      // Happy Glowing Eyes (^ ^)
+      ctx.strokeStyle = "#ffd166";
+      ctx.lineWidth = 3.5;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(-22, -10);
+      ctx.lineTo(-15, -18);
+      ctx.lineTo(-8, -10);
+      ctx.moveTo(8, -10);
+      ctx.lineTo(15, -18);
+      ctx.lineTo(22, -10);
+      ctx.stroke();
+
+      // Little Floating Hands
+      const wave = Math.sin(t * 3) * 8;
+      ctx.fillStyle = "#e3b887";
+      ctx.beginPath();
+      ctx.arc(-64, 8 + wave, 11, 0, Math.PI * 2);
+      ctx.arc(64, 8 - wave, 11, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    // Cartoon Character 4: Gentle Sky Cloud-Whale & Flapping Puff Birds
+    function drawCloudWhaleCharacter(t) {
+      const w = canvas.width;
+      const cx = ((t * 45) % (w + 300)) - 150;
+      const cy = canvas.height * 0.34 + Math.sin(t * 1.5) * 16;
+
+      ctx.save();
+      ctx.translate(cx, cy);
+
+      // Cloud-Whale Body
+      ctx.fillStyle = "rgba(253, 250, 246, 0.92)";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 78, 42, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Whale Tail Fin
+      const tailWag = Math.sin(t * 3) * 8;
+      ctx.beginPath();
+      ctx.moveTo(-70, 0);
+      ctx.lineTo(-104, -22 + tailWag);
+      ctx.lineTo(-96, 0);
+      ctx.lineTo(-104, 22 + tailWag);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cute Eye & Smile
+      ctx.fillStyle = "#2b211b";
+      ctx.beginPath();
+      ctx.arc(44, -4, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(38, 8, 10, 0.1 * Math.PI, 0.8 * Math.PI);
+      ctx.strokeStyle = "#2b211b";
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Tiny Puff Birds flying ahead
+      [115, 145].forEach((bx, i) => {
+        const by = -20 + i * 25 + Math.sin(t * 4 + i) * 8;
+        const wing = Math.sin(t * 10 + i) * 6;
+        ctx.beginPath();
+        ctx.arc(bx, by, 9, 0, Math.PI * 2);
+        ctx.fillStyle = "#ffe8a3";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(bx - 12, by - wing);
+        ctx.lineTo(bx, by);
+        ctx.lineTo(bx + 12, by - wing);
+        ctx.strokeStyle = "#ffe8a3";
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      });
+
+      ctx.restore();
+    }
+
+    function renderAnimatedWallpaper(nowMs) {
+      const w = canvas.width;
+      const h = canvas.height;
+      const t = nowMs * 0.001;
+
+      if (currentScene === 0) {
+        // Scene 0: Moon-Cat & Star Spirits
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "#0b0f1c");
+        grad.addColorStop(0.55, "#1b2236");
+        grad.addColorStop(1, "#2a1d15");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        stars.forEach((s) => {
+          const alpha = 0.35 + 0.65 * Math.abs(Math.sin(t * s.speed * 35 + s.twinkle));
+          ctx.beginPath();
+          ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(253, 250, 246, ${alpha})`;
+          ctx.fill();
+        });
+
+        if (Math.random() < 0.008 && shootingStars.length < 3) spawnShootingStar();
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - st.vx * 5, st.y - st.vy * 5);
+          ctx.strokeStyle = `rgba(255, 244, 214, ${st.alpha})`;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          st.x += st.vx;
+          st.y += st.vy;
+          st.alpha -= 0.018;
+          if (st.alpha <= 0) shootingStars.splice(i, 1);
+        }
+
+        drawMoonCatCharacter(t);
+        drawHills(t, "#140e0a", "#1f1924", 0);
+      } else if (currentScene === 1) {
+        // Scene 1: Forest Spirit & Sakura Petals
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "#1f161b");
+        grad.addColorStop(0.55, "#3b2426");
+        grad.addColorStop(1, "#1c120d");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        floatingItems.forEach((p) => {
+          p.x += p.vx + Math.sin(t + p.phase) * 0.4;
+          p.y += p.vy;
+          if (p.y > h + 15) { p.y = -15; p.x = Math.random() * w; }
+          if (p.x > w + 15) p.x = -15;
+          if (p.x < -15) p.x = w + 15;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(t * 1.2 + p.phase);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(250, 214, 218, 0.72)";
+          ctx.fill();
+          ctx.restore();
+        });
+
+        drawHills(t, "#180f0b", "#291819", 1.5);
+        drawForestSpiritCharacter(t);
+      } else if (currentScene === 2) {
+        // Scene 2: Cozy Study-Bot & Floating Lanterns
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "#0e131a");
+        grad.addColorStop(0.6, "#1f1912");
+        grad.addColorStop(1, "#120b07");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        floatingItems.forEach((l) => {
+          l.y -= l.vy * 0.75;
+          l.x += Math.sin(t * 0.8 + l.phase) * 0.5;
+          if (l.y < -25) { l.y = h + 25; l.x = Math.random() * w; }
+
+          const glow = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.size * 2.6);
+          glow.addColorStop(0, "rgba(255, 206, 130, 0.9)");
+          glow.addColorStop(1, "rgba(224, 122, 42, 0)");
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(l.x, l.y, l.size * 2.6, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        drawStudyBotCharacter(t);
+        drawHills(t, "#130c08", "#211610", 3.0);
+      } else {
+        // Scene 3: Sky Cloud-Whale & Puff Birds
+        const grad = ctx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, "#0d1b1e");
+        grad.addColorStop(0.55, "#1b2e2b");
+        grad.addColorStop(1, "#14100c");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        drawCloudWhaleCharacter(t);
+        drawHills(t, "#120d09", "#1a2623", 4.5);
+      }
+    }
+
+    function checkSceneRotation() {
       const tenMinSlot = Math.floor(Date.now() / (1000 * 60 * 10)); // Every 10 minutes
       if (tenMinSlot === lastTenMinSlot) return;
       lastTenMinSlot = tenMinSlot;
 
-      applyWallpaperSmoothly(getNextUniqueWallpaper());
+      canvas.classList.add("fading");
+      setTimeout(() => {
+        currentScene = pickNextScene();
+        document.getElementById("scene-tag").textContent = sceneNames[currentScene];
+        canvas.classList.remove("fading");
+      }, 600);
 
       const currentQuote = quotes[tenMinSlot % quotes.length];
       document.getElementById("quote-text").textContent = `"${currentQuote.text}"`;
       document.getElementById("quote-author").textContent = `— ${currentQuote.author}`;
     }
 
-    // Initialize first wallpaper immediately without blank screen
-    const firstWall = getNextUniqueWallpaper();
-    document.getElementById("bg1").style.backgroundImage = `url('${firstWall}')`;
+    currentScene = pickNextScene();
+    document.getElementById("scene-tag").textContent = sceneNames[currentScene];
     lastTenMinSlot = Math.floor(Date.now() / (1000 * 60 * 10));
 
-    // 2. Noticeable Natural Color Shifting Every 2 Seconds
+    // Noticeable Natural Color Shifting Every 2 Seconds
     let colorIndex = 0;
     function shiftColors() {
       const palette = naturalPalettes[colorIndex % naturalPalettes.length];
@@ -670,12 +1155,20 @@
       colorIndex++;
     }
 
-    // 3. Exam Timeline & Red Boundary Ring Setup
+    // Analog Clock + Red Boundary Ring Depleting Based on Exam Days Left
     const prepStartDate = new Date("2026-11-17T00:00:00+05:30").getTime();
     const examDate = new Date("2027-02-16T10:30:00+05:30").getTime();
     const totalPrepDuration = examDate - prepStartDate;
-    const ringCircumference = 2 * Math.PI * 70;
+    const ringCircumference = 2 * Math.PI * 66;
     const clockRing = document.getElementById("clock-ring");
+
+    const analogFace = document.getElementById("analog-face");
+    for (let i = 0; i < 12; i++) {
+      const marker = document.createElement("div");
+      marker.className = "marker";
+      marker.style.transform = `rotate(${i * 30}deg)`;
+      analogFace.appendChild(marker);
+    }
 
     function updateAnalogClock() {
       const now = new Date();
@@ -721,7 +1214,7 @@
       document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
     }
 
-    // 4. Window Overlap Detector
+    // Automatic Corner Mode When Another Window Covers the Board
     function handleVisibilityChange() {
       if (document.hidden) {
         document.body.classList.add("compact-mode");
@@ -732,20 +1225,19 @@
 
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
-    // Initial runs
     updateCountdown();
     shiftColors();
 
-    // Intervals
-    setInterval(checkWallpaperRotation, 1000);
+    setInterval(checkSceneRotation, 1000);
     setInterval(shiftColors, 2000);
     setInterval(updateCountdown, 1000);
 
-    function animateLoop() {
+    function animateLoop(nowMs) {
+      renderAnimatedWallpaper(nowMs);
       updateAnalogClock();
       requestAnimationFrame(animateLoop);
     }
-    animateLoop();
+    requestAnimationFrame(animateLoop);
   </script>
 </body>
 </html>
